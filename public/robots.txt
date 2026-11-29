@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://via-segura.vercel.app/sitemap.xml

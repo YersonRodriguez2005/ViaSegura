@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Principal -->
+    <title>ViaSegura — Educación Vial, Normativa y Simulacro en Colombia</title>
+    <meta
+      name="description"
+      content="Plataforma de educación vial en Colombia. Aprende normas del Código Nacional de Tránsito (Ley 769), señales, consejos de conducción segura, simulacros y estadísticas."
+    />
+    <meta
+      name="keywords"
+      content="educación vial Colombia, código nacional de tránsito, señales de tránsito, simulacro examen conducción, seguridad vial, licencia A1 A2 B1"
+    />
+    <meta name="author" content="Yerson Rodríguez" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://via-segura.vercel.app/" />
+
+    <!-- Color de barra en navegadores móviles -->
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / WhatsApp / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="ViaSegura" />
+    <meta property="og:url" content="https://via-segura.vercel.app/" />
+    <meta
+      property="og:title"
+      content="ViaSegura — Educación Vial y Simulacro de Tránsito en Colombia"
+    />
+    <meta
+      property="og:description"
+      content="Domina la normativa vial, señales de tránsito, conducción defensiva y valida tus conocimientos con simulacros interactivos."
+    />
+    <meta property="og:image" content="https://via-segura.vercel.app/og-image.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="ViaSegura — Educación Vial en Colombia"
+    />
+    <meta
+      name="twitter:description"
+      content="Guías teóricas para motocicleta y automóvil, consejos preventivos y simulador de evaluación vial."
+    />
+    <meta name="twitter:image" content="https://via-segura.vercel.app/og-image.png" />
+
+    <!-- Preconexión y carga de tipografía Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- Datos estructurados Schema.org -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "ViaSegura",
+        "url": "https://via-segura.vercel.app/",
+        "description": "Plataforma interactiva de educación y seguridad vial en Colombia.",
+        "inLanguage": "es-CO"
+      }
+    </script>
+
+    <!-- Prevención de parpadeo de tema antes de hidratar React -->
+    <script>
+      (function () {
+        const saved = localStorage.getItem('viasegura-theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

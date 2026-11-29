@@ -1,120 +1,172 @@
-# 🚦 ViaSegura
+<div align="center">
 
-**ViaSegura** es una plataforma educativa interactiva construida con **React** que busca promover la **seguridad vial** en Colombia mediante contenido visual, evaluaciones, estadísticas y consejos prácticos. Su objetivo es fomentar una conducción más responsable y reducir los índices de siniestralidad en el país.
+# ViaSegura
 
----
+**Plataforma interactiva de educación, normativa y seguridad vial en Colombia**
 
-## ✨ Funcionalidades
+[![Demo en Vivo](https://img.shields.io/badge/Demo_en_Vivo-via--segura.vercel.app-facc15?style=for-the-badge&logo=vercel&logoColor=000000)](https://via-segura.vercel.app/)
+[![React](https://img.shields.io/badge/React-Vite-61DAFB?style=for-the-badge&logo=react&logoColor=000000)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=ffffff)](https://tailwindcss.com/)
+[![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-10b981?style=for-the-badge)](LICENSE)
 
-### 📚 Teoría Vial
-- Explicación clara de normas de tránsito.
-- Diferenciación entre reglas para **motociclistas** y **conductores**.
-- Visualización de señales de tránsito.
-- Recomendaciones sobre documentos obligatorios.
+[Explorar Plataforma](https://via-segura.vercel.app/) · [Simulador Vial](https://via-segura.vercel.app/evaluaciones) · [Estadísticas ANSV](https://via-segura.vercel.app/estadisticas)
 
-### 🧠 Evaluaciones
-- Módulo interactivo con **preguntas aleatorias**.
-- Selección múltiple.
-- Sistema automático de calificación.
-
-### 💡 Tips de Conducción
-- Consejos categorizados: general, lluvia, motociclistas, ciudad, etc.
-- Tarjetas animadas con **iconografía representativa**.
-- Estilo profesional con énfasis visual.
-
-### 📊 Estadísticas Nacionales
-- Datos de muertes viales por año.
-- Indicadores por tipo de usuario.
-- Gráficas dinámicas con **Recharts**.
+</div>
 
 ---
 
-## 🧪 Tecnologías utilizadas
+## Acerca del proyecto
 
-| Herramienta         | Uso principal                         |
-|---------------------|----------------------------------------|
-| ⚛️ React            | Librería principal del frontend        |
-| 🧭 React Router     | Navegación entre páginas               |
-| 🎨 TailwindCSS      | Estilos modernos y utilitarios         |
-| 📊 Recharts         | Visualización de datos en gráficos     |
-| 🧱 Lucide React     | Iconografía moderna y adaptable        |
-| 🚀 Vite             | Compilación y desarrollo local rápido  |
+**ViaSegura** es una aplicación web moderna diseñada para fomentar una cultura de conducción responsable en Colombia. Reúne en un solo entorno digital la normativa del **Código Nacional de Tránsito (Ley 769 de 2002)**, guías prácticas de conducción defensiva para motociclistas y conductores de automóvil, un simulador de evaluación tipo examen y paneles estadísticos actualizados con cifras oficiales.
+
+La interfaz cuenta con soporte nativo para **tema oscuro y tema claro**, navegación fluida con carga diferida (*code splitting*) y animaciones optimizadas en GPU.
 
 ---
 
-## 📁 Estructura del proyecto
+## Características principales
 
+### Inicio y Experiencia Visual
+- **Composición Bento Grid:** Accesos directos diferenciados por categoría de vehículo (**Motocicleta** y **Automóvil**) y módulos de aprendizaje.
+- **Tema Oscuro / Claro persistente:** Conmutador en tiempo real sincronizado con `localStorage` y prevención de parpadeo (*FOUC*) antes de hidratar React.
+- **Rendimiento y Accesibilidad:** Fondo arquitectónico acelerado por hardware y soporte automático para `prefers-reduced-motion`.
+
+### Teoría Vial (`Motocicleta` y `Automóvil`)
+- Selector segmentado con transición animada entre **Categoría A1/A2** y **Categoría B**.
+- Navegación lateral *sticky* con barra de progreso de lectura por módulo:
+  1. **Normas Generales:** Ley 769 de 2002, equipamiento obligatorio y restricciones por ciudad (Bogotá, Medellín, Cali).
+  2. **Señales y Semáforos:** Clasificación reglamentaria, preventiva, informativa y demarcación horizontal.
+  3. **Conducción Defensiva:** Ergonomía, regla de los 3 segundos, frenado seguro, toma de curvas y conducción bajo lluvia, niebla o noche.
+  4. **Mantenimiento Preventivo y RTM:** Inspección pre-operacional diaria, plan por kilometraje y requisitos en CDA.
+  5. **Licencias y Documentos:** Requisitos por categoría, SOAT, licencia de tránsito y revisión técnico-mecánica.
+  6. **Infracciones Comunes:** Niveles de gravedad, sanciones económicas, inmovilización y reincidencia.
+
+### Simulador de Evaluaciones
+- Tres bancos temáticos independientes: **Normativa General**, **Motocicleta** y **Automóvil**.
+- Generación aleatoria de **10 preguntas** por intento mediante algoritmo *Fisher-Yates*.
+- Barra superior fija con progreso en tiempo real y navegador rápido entre preguntas.
+- Calificación inmediata con indicador circular y revisión detallada filtrable (*Todas* vs. *Por reforzar*).
+
+### Tips de Conducción Segura
+- Más de **60 consejos prácticos** organizados en 7 categorías: *General*, *Lluvia*, *Motociclistas*, *Automóvil*, *Mantenimiento*, *Horario* y *Planificación*.
+- Buscador instantáneo por palabra clave (en categoría actual o global) y filtro de **Alta Prioridad**.
+
+### Estadísticas Nacionales (ANSV / ONSV)
+- Panel visual construido con **Recharts** basado en reportes de la **Agencia Nacional de Seguridad Vial** (corte Q1 2025):
+  - **8.271** fallecidos registrados en 2024 (descenso frente a 8.546 en 2023).
+  - **61,35%** de las víctimas corresponden a motociclistas.
+  - **98 vidas salvadas** durante el primer trimestre de 2025 (-5% interanual).
+  - **44%** de las víctimas fatales tienen entre 15 y 35 años.
+  - Desglose histórico (2017–2024), distribución por actor vial, avances territoriales y causas principales de siniestralidad.
+
+---
+
+## Stack tecnológico
+
+| Tecnología | Propósito en el proyecto |
+| :--- | :--- |
+| **React + Vite** | Arquitectura de componentes `.jsx`, compilación ultrarrápida y división de bundles (`manualChunks`). |
+| **Tailwind CSS v4** | Sistema de diseño basado en tokens semánticos (`@theme`) con soporte dual oscuro/claro. |
+| **Framer Motion** | Microinteracciones, transiciones de vista, barra de progreso de lectura y pestañas con `layoutId`. |
+| **Recharts** | Gráficos responsivos de barras, líneas y anillo (*donut*) con tooltips adaptativos. |
+| **React Router DOM** | Enrutamiento SPA con carga diferida (`React.lazy` + `Suspense`) y restauración de scroll. |
+| **Lucide React** | Sistema de iconografía vectorial consistente. |
+| **Vercel** | Hosting, enrutamiento SPA (`vercel.json`), SEO técnico y analítica web (`@vercel/analytics`). |
+
+---
+
+## Estructura del proyecto
+
+```text
+ViaSegura/
+├── public/
+│   ├── favicon.svg                 # Isotipo vectorial en tema oscuro
+│   ├── og-image.png                # Banner Open Graph (1200x630)
+│   ├── robots.txt                  # Reglas de rastreo para buscadores
+│   └── sitemap.xml                 # Mapa del sitio para indexación
+├── src/
+│   ├── assets/                     # Recursos visuales optimizados
+│   ├── components/
+│   │   ├── layout/
+│   │   │   ├── AmbientBackground.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   └── Header.jsx
+│   │   └── ui/
+│   │       └── ViaSeguraIcon.jsx
+│   ├── data/
+│   │   └── questions.js            # Banco de preguntas por categoría
+│   ├── hooks/
+│   │   └── usePageMeta.js          # Gestión dinámica de título y meta tags
+│   ├── pages/
+│   │   ├── teoria/
+│   │   │   ├── TeoriaCarro.jsx
+│   │   │   └── TeoriaMoto.jsx
+│   │   ├── Estadisticas.jsx
+│   │   ├── Evaluaciones.jsx
+│   │   ├── Home.jsx
+│   │   ├── Teoria.jsx
+│   │   └── Tips.jsx
+│   ├── utils/
+│   │   └── cn.js                   # Utilidad clsx + tailwind-merge
+│   ├── App.jsx                     # Rutas y layout principal
+│   ├── index.css                   # Tokens @theme y estilos base Tailwind v4
+│   └── main.jsx                    # Punto de entrada de la aplicación
+├── index.html                      # Metadatos SEO, Open Graph y JSON-LD
+├── package.json
+├── vercel.json                     # Rewrites SPA y cabeceras de caché/seguridad
+└── vite.config.js                  # Configuración de Vite y división de chunks
 ```
-src/
-├── assets/           # Imágenes e íconos
-├── components/       # Componentes reutilizables
-├── data/             # Preguntas, estadísticas y tips
-├── pages/            # Vistas principales (Tips, Teoría, Evaluaciones)
-├── App.js            # Rutas y estructura base
-├── index.css         # Tailwind y estilos globales
-└── main.jsx          # Punto de entrada React
-```
 
 ---
 
-## ⚙️ Instalación
+## Instalación y desarrollo local
 
-```bash
-# 1. Clona el repositorio
-git clone https://github.com/tu-usuario/via-segura.git
-cd via-segura
+1. **Clonar el repositorio:**
+   ```bash
+   git clone https://github.com/YersonRodriguez2005/ViaSegura.git
+   cd ViaSegura
+   ```
 
-# 2. Instala las dependencias
-npm install --legacy-peer-deps
+2. **Instalar dependencias:**
+   ```bash
+   npm install
+   ```
 
-# 3. Inicia el servidor de desarrollo
-npm run dev
-```
+3. **Iniciar el servidor de desarrollo:**
+   ```bash
+   npm run dev
+   ```
 
----
-
-## 🏗️ Build de producción
-
-```bash
-npm run build
-```
-
----
-
-## 🌐 Despliegue (Vercel)
-
-```bash
-npm install -g vercel
-vercel
-```
+4. **Compilar para producción y previsualizar:**
+   ```bash
+   npm run build
+   npm run preview
+   ```
 
 ---
 
-## 📊 Datos destacados (2025)
+## Despliegue
 
-- 🚧 +100.000 muertes viales en los últimos 15 años.
-- 🏍️ 60 % de fallecidos son motociclistas.
-- 🧑‍🤝‍🧑 44 % de víctimas fatales son jóvenes entre 15–35 años.
-- ⚖️ Solo 4 % de muertes llegan a juicio.
+El proyecto está configurado para despliegue continuo en **Vercel** en [https://via-segura.vercel.app/](https://via-segura.vercel.app/). El archivo `vercel.json` gestiona las redirecciones hacia `index.html` para soportar rutas directas en React Router y aplica cabeceras de caché inmutable sobre `/assets/`.
 
 ---
 
-## 📌 Licencia
+## Autor
 
-Distribuido bajo la licencia **MIT**. Consulta el archivo `LICENSE` para más detalles.
+**Yerson Rodríguez**  
+Desarrollador Full Stack
 
----
-
-## 👤 Autor
-
-**Yerson Rodriguez**  
-Desarrollador Full Stack MERN - apasionado por la seguridad vial.  
-🔗 [LinkedIn](https://linkedin.com) • 🌐 [Portafolio](https://tuweb.com) • 🐙 [GitHub](https://github.com/tu-usuario)
+- **LinkedIn:** [linkedin.com/in/yerson-rodriguez](https://www.linkedin.com/in/yerson-rodriguez/)
+- **GitHub:** [github.com/YersonRodriguez2005](https://github.com/YersonRodriguez2005)
 
 ---
 
-## 🙌 Agradecimientos
+## Fuentes y agradecimientos
 
-- [ANSV Colombia](https://www.ansv.gov.co)
-- Comunidad de React y TailwindCSS
-- Fuentes abiertas de datos de tránsito en Colombia
+- **Agencia Nacional de Seguridad Vial (ANSV)** y **Observatorio Nacional de Seguridad Vial (ONSV)** — Boletines estadísticos oficiales de siniestralidad vial en Colombia.
+- **Código Nacional de Tránsito Terrestre de Colombia** — Ley 769 de 2002 y normativa reglamentaria vigente.
+
+---
+
+## Licencia
+
+Este proyecto se distribuye bajo la licencia **MIT**. Consulta el archivo `LICENSE` para más información.
