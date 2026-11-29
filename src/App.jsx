@@ -50,6 +50,7 @@ const App = () => {
               <Route path="/tips" element={<Tips />} />
               <Route path="/evaluaciones" element={<Evaluaciones />} />
               <Route path="/estadisticas" element={<Estadisticas />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
         </main>
