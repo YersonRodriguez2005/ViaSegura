@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
